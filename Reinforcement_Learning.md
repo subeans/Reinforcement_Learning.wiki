@@ -7,8 +7,8 @@
 
 
 
-### 공부자료      
-*https://www.youtube.com/watch?v=dZ4vw6v3LcA&list=PLlMkM4tgfjnKsCWav-Z2F-MMFRx-2gMGG
+### 공부자료         
+* https://www.youtube.com/watch?v=dZ4vw6v3LcA&list=PLlMkM4tgfjnKsCWav-Z2F-MMFRx-2gMGG
 Sung Kim 의 reinforcement learning 
 
 
