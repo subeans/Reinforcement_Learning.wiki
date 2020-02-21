@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=dZ4vw6v3LcA&list=PLlMkM4tgfjnKsCWav-Z2F-MMFRx-2g
 Sung Kim 의 reinforcement learning 
 
 
-https://www.coursera.org/specializations/reinforcement-learning  
+* https://www.coursera.org/specializations/reinforcement-learning  
 corsera | Reinforcement Learning
 
 
