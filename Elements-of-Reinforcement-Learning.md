@@ -1,10 +1,9 @@
 # Reinforcement Learning
 ``꼭 기억해야할 단어들``  
       
-* Environment, action , reward   :        
-invisible Environment 에서 agent 가 action을 취하고 그 결과 reward를 받는 상호작용을 통해 학습하는 과정이 기본       
-최종적으로 얻는 reward가 최대가 되는 방향으로 학습하는 것이 강화학습의 목표 
-
+* Environment, action , reward   :      
+정의된 주체 agent 가 주어진 환경 Environment 의 현재상태 state 에서 action 을 취하고 이때 환경의 상태가 변하면서 agent는 reward를 받게 되고 이러한 상호작용으로 받는 reward를 기반으로 최종적으로 얻는 reward가 최대가 되는 방향으로 학습하는 것이 강화학습의 목표       
+관찰-행동-보상 == ' experience ' 
 
 * Policy :      
 현재의 상태 state에 대해 어떤 action 을 결정해주는 역할    
