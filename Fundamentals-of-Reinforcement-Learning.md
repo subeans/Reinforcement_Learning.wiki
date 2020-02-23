@@ -6,12 +6,13 @@
 
 ## The K-armed Bandit Problem
 (tabular solution method 중 하나)     
-
-카지노에서 슬롯머신 투자를 최적화하기 위해 만들어진 알고리즘 >>>> decision making under uncertainty       
+                 
+_decision making under uncertainty & maximize the immediate rewards_                
+카지노에서 슬롯머신 투자를 최적화하기 위해 만들어진 알고리즘                   
          
-매 시도마다 k개의 슬롯머신 중에서 ' 하나를 선택 ' 하므로 매번 k개의 액션을 선택 할 수 있는 것        
-슬롯머신의 환경에 대해서는 알지 못하므로 알 수 없는 환경에 대한 action 선택      
-선택된 슬롯머신은 고정된 확률분포를 통해 수치적인 보상을 반환  **using Action-values**     
+매 시도마다 k개의 슬롯머신 중에서 ' 하나를 선택 ' 하므로 매번 k개의 액션을 선택 할 수 있는 것이다.        
+슬롯머신의 환경에 대해서는 알지 못하므로 알 수 없는 환경에 대한 action 선택한다.      
+선택된 슬롯머신은 고정된 확률분포를 통해 수치적인 보상을 반환하는데  ** Action-values** 을 사용해서 한다.           
     
 **[ Action-Values ]**     
  = the value of an action is the expected reward when that action is taken      
@@ -24,7 +25,7 @@ Greedy-action : the action with the highest value estimate
 a = argmax Q(a)  
 
 * Incremental update Rule     
-기존의 action-value Function 은 episode가 끝날때까지 얻은 모든 reward를 기억하고 더해줘야하는 부분을 식을 변환시켜 두 시점에서의 Q만 알면 되도록 변경      
+기존의 action-value Function 은 episode가 끝날때까지 얻은 모든 reward를 기억하고 더해줘야하는 부분을 식을 변환시켜 두 시점에서의 Q만 알면 되도록 변경한다.      
 "    Qn+1 = Qn + 1/n ( Rn - Qn )   "     
 New_Estimate = Old_Estimate + stepSize [ Target - Old_Estimate ]      
 Target = new reward       
@@ -33,20 +34,20 @@ Target - Old_Estimate = Error
 * Decaying past rewards   : " non-stationary bandit problem 을 해결하는 방법 "                 
 Qn+1 = Qn + alpha ( Rn - Qn ) 의 식을 변경 시켜           
 Qn+1 = alph Rn + ( 1 - alpha )alpha Rn-1 + ( 1 - alpha )^2 alpha Rn-2 + ..... + ( 1 - alpha )^n Q1 의 식이 되고       
-다음과 같은 식은 Rn과 Rn-1 이 되어가면서 reward값이 decaying되어가는 과정을 확인 가능
-Qn+1 은 Q1 의 값과 모든 rewards를 관찰하면 알 수 있다는 것을 확인//
+다음과 같은 식은 Rn과 Rn-1 이 되어가면서 reward값이 decaying되어가는 과정을 확인 가능하다. 
+Qn+1 은 Q1 의 값과 모든 rewards를 관찰하면 알 수 있다.//
    
 
 K-armed Bandit 에서의 핵심 문제는 **``☆ exploration 과 exploitation ☆  ``**
 
 * algorithm 1 : Greedy     
 얻은 보상의 합 / 전체 슬롯머신 시도 횟수     
-기대 보상을 최대로 만들어주는 슬롯 머신을 선택    
+기대 보상을 최대로 만들어주는 슬롯 머신을 선택한다.    
 <-> exploration 이 부족하다
 
 
 * algorithm 2 : e-greedy      
-epsilon ( 하이퍼파라미터 ) 의 확률일 경우 exploration, 1-e 의 확률에선 exploitation     
+epsilon ( 하이퍼파라미터 ) 의 확률일 경우 exploration, 1-e 의 확률에선 exploitation 을 한다.     
 <-> 꼭 랜덤으로 exploration을 해야하나?    
 
 
@@ -55,13 +56,51 @@ epsilon ( 하이퍼파라미터 ) 의 확률일 경우 exploration, 1-e 의 확�
 Pi == 해당 슬롯머신이 최적의 슬롯머신이 될 수 있는 가능성 or 불확실성    
 (랜덤으로 exploration을 하는 것이 아닌 시간 t마다 과거의 관측결과를 토대로 exploration)     
  추가되는 식에 있는 변수 c 는 탐험의 정도를 조절 할 수 있는 파라미터 , Nt(a) 는 해당 슬롯 머신을 선택했던 횟수 , t 는 모든 슬롯머신을 선택한 횟수
-![](![캡처](https://user-images.githubusercontent.com/39542978/75041691-720c6f80-5500-11ea-8963-11a6aeb0794f.JPG))
 
 
-> the K-armed bandit 에서 Reinforcement Learning에 적용된 Fundamental Ideas 는 **actions, rewards, value-function** //
+> the K-armed bandit 에서 Reinforcement Learning에 적용된 Fundamental Ideas 는 **actions, rewards, value-function** 이다 //
 
  
 ***
+
+## Markov Decision Processes      
+( tabular solution method 중 하나 )         
+
+<-> k-armed bandit method는 " different situations call for different responses " 이 안되기 때문에 실제상황에 적용할 수 없다.            
+
+Markov Decision Process 방법은                 
+" 각각 다른 상황에서 다른 선택을 해야하는 실제 상황 " 과 " 우리가 선택한 행동이 미래에 받는 보상과 연관 "되어 있다는 것을 적용시킨 방법이다.  ( 최대한 real-world 와 비슷하도록 )          
+
+**[ Agent-Environment Interface ]**       
+St -> At -> Rt+1 -> St+1      
+action 은 immediate rewards 에 영향을 주면서 future state 와 future rewards에도 영향을 준다.   
+
+k-armed bandit 과정은 stochastic하기 때문에 probabilities 라는 단어를 사용했지만,
+MDP는 agent가 한 state에서 action을 취하면 next state 과 reward에 대한 많은 경우의 수가 있고 이것을 transition dynamics function 으로 나타낸다.      
+
+Transition dynamics Function 을 통해 현재 state에서의 action이 미래의 state와 reward에 영향을 준다는 것을 알 수 있다. 현재 state로 미래 state를 예측하는 것이 중요하지 이전의 state를 기억한다고 해서 미래에 받을 future reward를 최적화 시킨다고 할 수 없다.     
+>" Future state and reward only depends on the current state and action.  The present state is sufficient and remembering earlier states would not improve predictions about future. "                          
+
+MDP는 순차적 의사 결정을 위한 일반적인 프레임 워크를 제공하며 dynamics of MDP는 확률 분포에 의해 정의된다. 
+
+**[ The Goal of Reinforcement Learning ]**                    
+Long-term goals : short-term rewards 가 좋다고 해서 long-term rewards 가 좋다고 확신할 수 없다.   
+       
+"   Maximizing Expected reward (total future rewards)   "      
+Gt = Rt+1 + Rt+2 + ... ( the sum of rewards obtained after time step t )                  
+같은 state에서 시작하더라도 action에 따라서 expected return Gt가 달라지기때문에 Gt 는 dynamics of the MDP가 stochastic 하고 Gt는 결과적으로 random variable 이다.       
+
+Maximizing Total future reward를 정의하기위해서는 rewards의 합이 유한해야한다. "sum of rewards must be finite"              
+sum of rewards가 finite하다는 것은 final step, 즉 terminal state가 존재한다는 의미이다.              
+
+**[ Episodic , Continuing task ]**          
+Each episode begins independently how the previous one ended, at termination the agent reset to a start state         
+Environment interaction breaks up into episode                     
+
+
+5. policies and value functions
+
+6. optimal policies and value functions 
 
 
   
