@@ -81,7 +81,8 @@ MDP는 agent가 한 state에서 action을 취하면 next state 과 reward에 대
 Transition dynamics Function 을 통해 현재 state에서의 action이 미래의 state와 reward에 영향을 준다는 것을 알 수 있다. 현재 state로 미래 state를 예측하는 것이 중요하지 이전의 state를 기억한다고 해서 미래에 받을 future reward를 최적화 시킨다고 할 수 없다.     
 >" Future state and reward only depends on the current state and action.  The present state is sufficient and remembering earlier states would not improve predictions about future. "                          
 
-MDP는 순차적 의사 결정을 위한 일반적인 프레임 워크를 제공하며 dynamics of MDP는 확률 분포에 의해 정의된다. 
+MDP는 순차적 의사 결정을 위한 일반적인 프레임 워크를 제공하며 dynamics of MDP는 확률 분포에 의해 정의된다.        
+이때 확률분포에 사용되는 state는 현재의 state과 그 다음 state 두개이다. ( 이전의 상태들을 기억하지 않아도 된다 memoryless )                 
 
 **[ The Goal of Reinforcement Learning ]**                    
 Long-term goals : short-term rewards 가 좋다고 해서 long-term rewards 가 좋다고 확신할 수 없다.   
