@@ -111,9 +111,31 @@ Recursive equation -> Gt = Rt+1 + Gamma Gt+1
 Discounting Gamma 값이 0 에 가까울 수록 immediate reward에 대한 가중치를 높게 둔다는 것이고 ( short-sighted ) 1에 가까워질수록 future reward도 중요하게 생각한다는 것이다. ( far-sighted )  
  
         
-                   
+***
+
+어떻게 최적의 policy를 구할 수 있을까?         
+_Bellman equation을 이용해 반복적인 update를 통해 구할 수 있다._  
+
+## Bellman equation 
+
+Q-value function 의 식에는 Bellman equation 이 적용이 되어있다. 
+           
+> r + gamma Q*(s',a')                               
+
+현재 (s,a) 쌍에서 받을 수 있는 보상 r 과 optimal policy를 따르며 episode가 종료될 때까지 받을 수 있는 총 보상을 더한 값이다. optimal policy를 따르고 있기 때문에 현재 state에서 할 수 있는 최상의 행동이 무엇인지 판단하고 그 행동을 취할 수 있다. 
+              
+Bellman equation은 현재 상태와 다음 상태의 관계를 나타내는 방정식으로 value-function 에 대한 방정식이다.       
+
+1. Bellman expectation equation :                    
+특정 정책일때의 가치함수를 업데이트하기위해 현재의 가치함수와 다음의 가치함수의 관계를 정의한 방정식이다.        
+모든 상태에 대한 가치함수를 반복적으로 업데이트 하다보면 현재 정책에 대한 수렴하는 하나의 가치함수가 나온다. (수렴하는 가치함수를 찾는것이 강화학습의 목표는 아니다. )
+       
+2. Bellman optimal equation :         
+강화학습에서 우리가 추구하고자 하는 목표는  최대의 reward를 얻는 policy를 찾는 것이다. optimal이라는 말이 덧붙여진 단어라면 어떤 목적을 달성된 상태라고 생각할 수 있다. 그래서 강화학습의 목표에 따라 찾아진 policy를  optimal policy라고 한다.        
+이러한 optimal policy를 따르는 Bellman Equation이 Bellman Optimal Equation이다.       
 
 
+**Bellman equation을 이용한다는 것은 주어진 Environment를 알고 있다는 전제**
 
 
   
