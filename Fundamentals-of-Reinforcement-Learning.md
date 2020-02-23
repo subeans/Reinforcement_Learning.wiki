@@ -138,4 +138,19 @@ Bellman equation은 현재 상태와 다음 상태의 관계를 나타내는 방
 **Bellman equation을 이용한다는 것은 주어진 Environment를 알고 있다는 전제**
 
 
+***
+
+## Dynamic programming         
+          
+Dynamic 이라는 것은 연속적으로 발생되는 문제들을 푸는 것을 말하고 //  Programming은 optimizing을 해서 문제를 풀어나가는 것이다.
+
+문제를 풀어나가는 과정은                
+1. 하나의 문제를 두 개 이상의 하위문제로 쪼개서 각각을 최적화시켜 원래의 문제도 최적화 시키는 방법            
+2. 하위문제가 여러번 반복적으로 나타나기 때문에 하나의 하위 문제를 해결하고 그 결과를 저장했다가 다시 사용          
+이다.                   
+
+Bellman equation에서 각 step별로 연산하는 과정에서 dynamic programming 의 과정 1 을 확인할 수 있고              
+Value function 에서는 value function이 저장되었다가 다시 연산할 때 쓰이기때문에 과정 2 를 확인하여 dynamic programming이 활용되는 것을 알 수 있다.     
+
+위에서 말한 programming 과정은 모든 상황, Environment를 알고 있다는 가정하에 진행되는 것이다.
   
