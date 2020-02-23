@@ -2,19 +2,26 @@
 ``꼭 기억해야할 단어들``  
       
 * Environment, action , reward   :      
-정의된 주체 agent 가 주어진 환경 Environment 의 현재상태 state 에서 action 을 취하고 이때 환경의 상태가 변하면서 agent는 reward를 받게 되고 이러한 상호작용으로 받는 reward를 기반으로 최종적으로 얻는 reward가 최대가 되는 방향으로 학습하는 것이 강화학습의 목표       
+정의된 주체 agent 가 주어진 환경 Environment 의 현재상태 state 에서 action 을 취하고 이때 환경의 상태가 변하면서 agent는 reward를 받게 되고 이러한 상호작용으로 받는 reward를 기반으로 최종적으로 얻는 reward가 최대가 되는 방향으로 학습하는 것이 강화학습의 목표이다.       
 관찰-행동-보상 == ' experience ' 
 
 * Policy :      
-현재의 상태 state에 대해 어떤 action 을 결정해주는 역할    
+현재의 상태 state에 대해 어떤 action 을 결정해주는 역할이다.  
+policy는 현재의 state에의해서만 결정되며 다른 요소와는 관계가 없다.           
+`Policy is a distribution over actions for each possible state `            
+1. Deterministic Policy : pi(s) = a 
+2. Stochastic Policy : pi( a|s )  //  확률로 나타내는 방법으로 한가지 행동으로 정해져있는 policy가 아니라 확률에 따라 action을 선택하는 policy를 말한다. 각 state마다 확률이 모두 같지 않고 state마다 정해지는 확률은 다 다르다. 
 
-* Value Function :    
-value function 은 어떤 state를 기준으로 agent가 얻게 되는 예상 reward에 대한 총합을 나타내는 함수        
-모든 policy를 다 구현해 볼 수 없으므로 value function 을 활용해서 지금의 policy가 좋은 policy인지 안좋은 policy인지 판단
+* Value Function :          
+value function 은 어떤 state를 기준으로 agent가 얻게 되는 예상 reward에 대한 총합을 나타내는 함수이다.           
+`Predict rewards into the future`            
+모든 policy를 다 구현해 볼 수 없으므로 value function 을 활용해서 지금의 policy가 좋은 policy인지 안좋은 policy인지 판단한다.     
+Reinforcement Learning에는 "state-value function" 과 "state-action value function" 두가지의 value function 이 존재한다.     
+policy와 value function은 밀접한 관계를 가지고 있다 .
 
 * Model :          
-Agent 가 실제 Environment 가 어떻게 반응할지 예측하기위해 만든 것          
-실제 Environment 에서의 action 을 바탕으로 model 을 구축하고 ,어떤 state와 action 이 주어졌을 때 model 은 그 결과로 reward 와 next state를 반환            
+Agent 가 실제 Environment 가 어떻게 반응할지 예측하기위해 만든 것이다.                     
+실제 Environment 에서의 action 을 바탕으로 model 을 구축하고 ,어떤 state와 action 이 주어졌을 때 model 은 그 결과로 reward 와 next state를 반환한다.                       
 
 * Stochastic vs. Deterministic :              
 -Stochastic 한 Environment 라는 것은 확률론적인 환경이라고 정의 할 수 있다. 특유의 무작위성이 있기 때문에 동일한 설정의 매개변수값과 초기 조건이 있어도 확률에 의해 다른 출력이 발생할 수 있다.      
