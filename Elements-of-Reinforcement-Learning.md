@@ -12,9 +12,25 @@ policy는 현재의 state에의해서만 결정되며 다른 요소와는 관계
 1. Deterministic Policy : pi(s) = a 
 2. Stochastic Policy : pi( a|s )  //  확률로 나타내는 방법으로 한가지 행동으로 정해져있는 policy가 아니라 확률에 따라 action을 선택하는 policy를 말한다. 각 state마다 확률이 모두 같지 않고 state마다 정해지는 확률은 다 다르다. 
 
-* Value Function :          
+* Value Function :    
 value function 은 어떤 state를 기준으로 agent가 얻게 되는 예상 reward에 대한 총합을 나타내는 함수이다.           
-`Predict rewards into the future`            
+`Predict rewards into the future`      
+1. Value function   ( state-value function )  
+Value function은 어떠한 policy를 따를 때 현재 state에서부터 얻을 수 있는 누적 보상의 기댓값을 나타낸다.     
+이 값을 통해 우리가 속해있는 상태 state가 얼마나 좋은 상태인지 알 수 있다.    
+`State-value function represent the expected return from a given state under a specific policy`            
+
+
+2. Q-value function ( State-action function )                      
+Q-value function는 policy , action , state 가 주어졌을 때 받을 수 있는 누적보상의 기댓값을 나타낸다.            
+현재 state에서 어떤 행동을 취하는 것이 좋을지 Q-value function 을 통해 정의할 수 있다.   
+
+        
+3. Optimal value function        
+: 최대의 reward를 갖는 value function        
+V*(s) = 어떤 policy를 따를 때 max V(s)              
+Q*(s,a) = 어떤 policy를 따를 때 max Q(s,a)       
+Q-value function 을 최대로하는 action만 취하겠다는 의미로 Q*(s,a)를 찾게 되면 optimal policy를 구할 수 있게 된다.                
 모든 policy를 다 구현해 볼 수 없으므로 value function 을 활용해서 지금의 policy가 좋은 policy인지 안좋은 policy인지 판단한다.     
 Reinforcement Learning에는 "state-value function" 과 "state-action value function" 두가지의 value function 이 존재한다.     
 policy와 value function은 밀접한 관계를 가지고 있다 .
