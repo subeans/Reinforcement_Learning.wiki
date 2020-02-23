@@ -110,7 +110,7 @@ Recursive equation -> Gt = Rt+1 + Gamma Gt+1
 즉각적인 보상이 미래에 받는 보상보다 더 크게 반영이 되도록 만든 식 // 이렇게하면 expected reward가 발산하지 않고 수렴하게 된다.           
 Discounting Gamma 값이 0 에 가까울 수록 immediate reward에 대한 가중치를 높게 둔다는 것이고 ( short-sighted ) 1에 가까워질수록 future reward도 중요하게 생각한다는 것이다. ( far-sighted )  
  
-        
+>Markov Decision Process 에서 Reinforcement Learning이 된 Fundamental idea는 Markov property 를 통해 현재 state와 이전 state 두가지로 future reward를 최대화 하는 방법에 적용한 것        
 ***
 
 어떻게 최적의 policy를 구할 수 있을까?         
