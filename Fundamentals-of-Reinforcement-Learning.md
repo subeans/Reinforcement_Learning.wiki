@@ -94,9 +94,23 @@ Maximizing Total future reward를 정의하기위해서는 rewards의 합이 유
 sum of rewards가 finite하다는 것은 final step, 즉 terminal state가 존재한다는 의미이다.              
 
 **[ Episodic vs. Continuing task ]**              
+ * Episodic task :      
+Each episode begins independently how the previous one ended, at termination the agent reset to a start state.               
+상호작용 과정이 episode들로 나누어지며 모든 episode 는 terminal state가 존재한다.               
+모든 episode들은 이전의 episode와는 관련없이 독립적이다.          
+Gt = Rt+1 + Rt+2 +..... R(T) ( the sum of rewards until termination )        
+  
+* Continuing task:         
+Continuing task 는 독립적인 episodes로 나누어지지 않고 terminal state 없이 상호작용이 계속 일어난다.      
+Gt = Rt+1 + Rt+2 +.... ( summing over an infinite sequence )        
+expected return이 finite하도록 변경해야하는데 그때 사용하는 방법이 **" Discounting "**           
+Gt = Rt+1 + Gamma Rt+2 + Gamma^2 Rt+3 + ....       
+Recursive equation -> Gt = Rt+1 + Gamma Gt+1
+즉각적인 보상이 미래에 받는 보상보다 더 크게 반영이 되도록 만든 식 // 이렇게하면 expected reward가 발산하지 않고 수렴하게 된다.           
+Discounting Gamma 값이 0 에 가까울 수록 immediate reward에 대한 가중치를 높게 둔다는 것이고 ( short-sighted ) 1에 가까워질수록 future reward도 중요하게 생각한다는 것이다. ( far-sighted )  
  
-Each episode begins independently how the previous one ended, at termination the agent reset to a start state         
-Environment interaction breaks up into episode                     
+        
+                   
 
 
 
