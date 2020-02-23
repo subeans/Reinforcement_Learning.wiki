@@ -93,14 +93,12 @@ Gt = Rt+1 + Rt+2 + ... ( the sum of rewards obtained after time step t )
 Maximizing Total future reward를 정의하기위해서는 rewards의 합이 유한해야한다. "sum of rewards must be finite"              
 sum of rewards가 finite하다는 것은 final step, 즉 terminal state가 존재한다는 의미이다.              
 
-**[ Episodic , Continuing task ]**          
+**[ Episodic vs. Continuing task ]**              
+ 
 Each episode begins independently how the previous one ended, at termination the agent reset to a start state         
 Environment interaction breaks up into episode                     
 
 
-5. policies and value functions
-
-6. optimal policies and value functions 
 
 
   
