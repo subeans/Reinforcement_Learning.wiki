@@ -12,7 +12,7 @@ _decision making under uncertainty & maximize the immediate rewards_
          
 매 시도마다 k개의 슬롯머신 중에서 ' 하나를 선택 ' 하므로 매번 k개의 액션을 선택 할 수 있는 것이다.        
 슬롯머신의 환경에 대해서는 알지 못하므로 알 수 없는 환경에 대한 action 선택한다.      
-선택된 슬롯머신은 고정된 확률분포를 통해 수치적인 보상을 반환하는데  ** Action-values** 을 사용해서 한다.           
+선택된 슬롯머신은 고정된 확률분포를 통해 수치적인 보상을 반환하는데 **Action-value**를 사용해서 한다.           
     
 **[ Action-Values ]**     
  = the value of an action is the expected reward when that action is taken      
