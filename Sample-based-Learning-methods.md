@@ -35,6 +35,7 @@ Optimal에 가까운 value function을 구하기 위해서는 Exploring을 해�
 E-soft policy는 stochastic (확률적인) policy중 하나로써 확률적인 개념으로 random action을 선택하는 policy를 말한다. e-soft policy에서는 기본적으로 모든 action들이 적어도 0 이 아닌 확률을 가진다는 전제조건이 있다. 확률을 따른 random action이 얼마나 취해지는지 빈도는 전형적으로 epsilon 값에 의해 정해진다.      
 
 3. Off-policy :      
+action을 선택하는 policy와는 별개로 별도의 policy를 학습시키는 방법이다. Behavior policy와 target policy 두가지가 있기때문에  behavior policy를 통해서 exploration을 많이 해볼 수 있다.  
 
  
 
