@@ -12,7 +12,7 @@ Value function은 현재의 policy가 있을 때, 현재의 state가 s인 상태
 최종값과 expected total reward인 sampling average값을 비교하기 위해서는 시행하고 있는 episode가 끝난 termination상태에서 가능하기때문에 episodic task인 경우에만 Monte Carlo method를 사용할 수 있다.     
 
 
-***
+
 ## Monte Carlo for Control            
 Monte Carlo 에서는 state value function 이 아닌 _state-action value function_을 이용한다.              
 학습을 통해서 구하고자 하는 것은 expected reward 를 최대화 할 수 있는 policy를 구하는 것인데 policy 가 현재 state 에서 어떤 action을 취해야 하는지 알려주는 역할을 한다. 결과적으로 action과 직접적으로 연관이 있기 때문에 현재 state에서의 모든 action을 비교해서 어떤 action이 좋은지 판단하는 state-action value function 을 이용하면 조금 더 유용하게 학습을 할 수 있다.         
@@ -35,7 +35,18 @@ Optimal에 가까운 value function을 구하기 위해서는 Exploring을 해�
 E-soft policy는 stochastic (확률적인) policy중 하나로써 확률적인 개념으로 random action을 선택하는 policy를 말한다. e-soft policy에서는 기본적으로 모든 action들이 적어도 0 이 아닌 확률을 가진다는 전제조건이 있다. 확률을 따른 random action이 얼마나 취해지는지 빈도는 전형적으로 epsilon 값에 의해 정해진다.      
 
 3. Off-policy :      
-action을 선택하는 policy와는 별개로 별도의 policy를 학습시키는 방법이다. Behavior policy와 target policy 두가지가 있기때문에  behavior policy를 통해서 exploration을 많이 해볼 수 있다.  
+action을 선택하는 policy와는 별개로 별도의 policy를 학습시키는 방법이다. Behavior policy와 target policy 두가지가 있기때문에  behavior policy를 통해서 exploration을 많이 해볼 수 있다.             
+
+Monte Carlo 방법은 policy에 대한 trajectory를 여러개 뽑아서 expectation을 취하는 것이다. Monte Carlo method를 이용해 state value function 을 구하기 위해서는 해당 state로 부터 termination이 될때까지 얻은 expected reward를 구해야하고 그다음 state value를 update했다. 따라서 값을 update하기 위해서는 total expected return이 꼭 필요하고 이 값을 위해서는 무조건 한 episode가 끝나야 update를 할 수 있다. episode가 긴 경우라면 optimal policy를 찾는데 어려움이 있다는 것이 문제이다.       
 
  
+***
+
+## Temporal Difference Learning ( TD Learning )         
+위의 Monte Carlo method에서 있는 진행 중인 episode가 끝나야만 update하는 문제를 해결한 방법이 TD method이다.      
+
+Total expected return 는 " Gt = Rt+1 + gamma Gt+1 " 이라는 식으로 future reward와 discounted factor의 조합으로 된 식이라는 것을 알 수 있다. 이것을 Value function을 update하는 방법에 적용을 하게 되면 " V(St) = Rt+1 + gamma V(St+1) "이 되고 policy evaluation방법의 식에 적용해보면       
+" V(St) = V(St) + alpha [ Gt - V(St) ] " 의 식이 " V(St) = V(St) + alpha [ _Rt+1 + gamma V(St+1)_ - V(St) ] " 로 변형 할 수 있다. 
+
+이렇게 된다면 굳이 episode가 끝날 때 까지 기다리지 않고 다음 state에서 얻을 수 있는 reward Rt+1 과 state value V(t+1) 만 알게 된다면, 현재의 state value를 update할 수 있게 되는 것이다. 
 
