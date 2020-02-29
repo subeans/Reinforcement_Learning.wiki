@@ -47,6 +47,22 @@ Agent 가 실제 Environment 가 어떻게 반응할지 예측하기위해 만�
 위에서 언급한 stochastic한 환경에서 Q(s,a) = r + alpha maxQ(s,a') 식을 그대로 사용하여 학습을 하면 학습이 잘 안될 수 있다. 이 문제점을 해결하는 방법으로는 Learning Rate를 적용하는 것이다.             
 기존의 Q값을 어느 정도 지키면서 새로운 학습 결과를 받아들이기 때문에 stochastic한 환경에서도 좋은 학습을 할 수 있다. Learning rate는 새로운 학습결과를 얼마나 받아들일 것인가 정하는 변수이다.          
 Q(s,a) = (1-a)Q(s,a) + a [ r+ alpha maxQ(s,a') ]    
--> Q(s,a) = Q(s,a) + alpha [ r + alpha maxQ(s,a') - Q(s,a) ]                 
+-> Q(s,a) = Q(s,a) + alpha [ r + alpha maxQ(s,a') - Q(s,a) ]          
+
+* On-policy vs. Off-policy :          
+on-policy는 action을 선택하는 policy를 직접 evaluate 하고 , improve 시키는 방식을 말하며 Off-policy는 action을 선택하는 policy와는 별개로 별도의 policy를 학습시키는 방식이다.      
+이렇게 Off-policy에서는 직접 수행하는 policy와 학습시키는 policy 를 구분짓기위해서 behavior policy 와 target policy가 존재한다.            
+
+* Behavior policy & Target policy :            
+-Target policy : 궁극적으로 학습할 policy , 학습을 끝내고 실제로 적용할때 반영할 policy를 말한다. target policy를 통해서 각 state에 대한 value를 학습하게 되고, 궁극적으로 지향하는 optimal policy가 target policy에 포함된다.      
+
+-Behavior policy : action 을 선택하는 policy를 나타낸다. action을 선택하는 policy로 적용되기때문에 현재 수행하는 policy의 좋고 나쁜 여부를 확인할 수 없으며 exploration 이 포함된 policy가 behavior policy 에 적용이 되어있는 것이다. Behavior policy가 exploration을 하는 와중에 optimal policy를 찾을 가능성이 존재한다.    
+
+* Importance Sampling :         
+앞서 말한 off-policy에서 실행하고 적용되는 policy가 두개가 있기 때문에 behavior policy와 target policy이 같은 상황에서 이루어진다는 것을 가정해야 적용할 수 있다. Monte Carlo method는 sampling data를 통한 방법을 활용하는데 sampling한 data의 경향(상황)이 같은 것을 보장해야 Estimation을 올바르게 할 수 있다. 다른 환경에서 sampling한 데이터를 환경에 맞게끔 보정하는 방법을 사용해 estimate를 하는 것이 Importance Sampling방법이다.       
+
+* Trajectory :    
+Termination될 때까지 수행한 state와 action의 나열              
+           
 
 
